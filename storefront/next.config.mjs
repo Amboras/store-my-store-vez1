@@ -191,6 +191,8 @@ const amborasImageHosts = await resolveAmborasImageHosts()
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Title, description and canonical go in <head> for search and AI crawlers, never for shoppers (managed by Amboras).
+  htmlLimitedBots: /[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight|Googlebot|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|PerplexityBot|Perplexity-User|CCBot|Amazonbot|Bytespider|Meta-ExternalAgent|DuckAssistBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|Screaming Frog/i,
   turbopack: {},
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   allowedDevOrigins: ['*.tunnel.amboras.com'],
